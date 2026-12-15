@@ -1,17 +1,25 @@
 'use client';
 
 import { Sphere, useTexture, Html } from '@react-three/drei';
-import { useRef, useState } from 'react';
+import { useRef, useState, useEffect } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { profile } from '@/data/profile';
 import { useStore } from '@/store/useStore';
+import { setClickableCursor } from '@/utils/cursor';
 
 export default function CentralStar() {
     const meshRef = useRef<THREE.Mesh>(null);
     const [hovered, setHover] = useState(false);
     const { setActivePlanet } = useStore();
     const sunTexture = useTexture('/textures/sun-face.jpg');
+
+    // Rocket cursor while the pointer is over the sun (it opens the profile).
+    useEffect(() => {
+        if (!hovered) return;
+        setClickableCursor(true);
+        return () => setClickableCursor(false);
+    }, [hovered]);
 
     useFrame((state) => {
         if (meshRef.current) {
@@ -64,7 +72,7 @@ export default function CentralStar() {
             <pointLight distance={120} intensity={8} color="#f59e0b" decay={2} />
 
             {/* Label above Star */}
-            <Html position={[0, 8, 0]} center>
+            <Html position={[0, 8, 0]} center style={{ pointerEvents: 'none' }}>
                 <div className={`pointer-events-none whitespace-nowrap text-sm font-bold transition-all duration-300 ${hovered ? 'text-amber-400 scale-110 drop-shadow-[0_0_8px_rgba(245,158,11,0.8)]' : 'text-white/90 drop-shadow-md'}`}>
                     {profile.name}
                     <div className="text-[10px] text-amber-500/70 text-center">Click to view CV</div>

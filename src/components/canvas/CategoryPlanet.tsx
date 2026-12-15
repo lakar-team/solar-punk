@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState, Suspense } from 'react';
+import { useRef, useState, useEffect, Suspense } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { Sphere, Html, useTexture } from '@react-three/drei';
 import * as THREE from 'three';
@@ -9,6 +9,7 @@ import type { Category } from '@/data/projects';
 import { projects } from '@/data/projects';
 import { useStore } from '@/store/useStore';
 import Moon from './Moon';
+import { setClickableCursor } from '@/utils/cursor';
 
 interface CategoryPlanetProps {
     category: Category;
@@ -35,7 +36,7 @@ function TexturedMaterial({ texturePath, emissive, emissiveIntensity, opacity }:
 }
 
 export default function CategoryPlanet({ category }: CategoryPlanetProps) {
-    const { viewMode, focusedCategoryId, setFocusedCategory, setViewMode, setPlanetPosition } = useStore();
+    const { viewMode, focusedCategoryId, activePlanetId, setActivePlanet, setFocusedCategory, setViewMode, setPlanetPosition } = useStore();
     const groupRef = useRef<THREE.Group>(null);
     const meshRef = useRef<THREE.Mesh>(null);
     const worldPosCache = useRef(new THREE.Vector3());
@@ -47,9 +48,14 @@ export default function CategoryPlanet({ category }: CategoryPlanetProps) {
     const isDimmed = isLunarView && !isFocused;
     const moonsActive = isLunarView && isFocused;
 
+    // A planet is clickable unless its own panel is already the one showing.
+    // (Clicking it from the sun's panel or from a moon's panel brings its panel back.)
+    const clickable = !(isLunarView && isFocused && !activePlanetId);
+    const hot = hovered && clickable;
+
     const categoryProjects = projects.filter(p => p.category === category.id);
     const planetRadius = category.size * 0.4;
-    const emissiveIntensity = isDimmed ? 0.02 : hovered ? 0.5 : 0.18;
+    const emissiveIntensity = hot ? 0.5 : isDimmed ? 0.02 : 0.18;
     const opacity = isDimmed ? 0.22 : 1.0;
 
     useFrame((state) => {
@@ -68,9 +74,19 @@ export default function CategoryPlanet({ category }: CategoryPlanetProps) {
         }
     });
 
+    // Rocket cursor while the pointer is over a planet that can be clicked.
+    useEffect(() => {
+        if (!hot) return;
+        setClickableCursor(true);
+        return () => setClickableCursor(false);
+    }, [hot]);
+
     const handleClick = (e: ThreeEvent<MouseEvent>) => {
         e.stopPropagation();
-        if (isLunarView) return;
+        // Always show this planet's own panel: close whatever detail panel is open
+        // (the sun's profile or a moon) and drill into this category. This also
+        // works from inside the zoomed-in view, so a planet is a way back.
+        setActivePlanet(null);
         setFocusedCategory(category.id);
         setViewMode('lunar');
     };
@@ -81,7 +97,7 @@ export default function CategoryPlanet({ category }: CategoryPlanetProps) {
             <Sphere
                 args={[planetRadius, 32, 32]}
                 ref={meshRef}
-                onPointerOver={() => !isLunarView && setHover(true)}
+                onPointerOver={() => setHover(true)}
                 onPointerOut={() => setHover(false)}
                 onClick={handleClick}
             >
@@ -112,7 +128,7 @@ export default function CategoryPlanet({ category }: CategoryPlanetProps) {
                     <meshBasicMaterial
                         color={category.emissiveColor}
                         transparent
-                        opacity={isFocused ? 0.12 : hovered ? 0.07 : 0.03}
+                        opacity={isFocused ? 0.12 : hot ? 0.07 : 0.03}
                         blending={THREE.AdditiveBlending}
                         side={THREE.BackSide}
                         depthWrite={false}
@@ -130,22 +146,22 @@ export default function CategoryPlanet({ category }: CategoryPlanetProps) {
 
             {/* Category label — solar view only */}
             {!isLunarView && (
-                <Html distanceFactor={15} center>
+                <Html distanceFactor={15} center style={{ pointerEvents: 'none' }}>
                     <div
                         className="pointer-events-none select-none text-center"
-                        style={{ opacity: hovered ? 1 : 0.75, transition: 'opacity 0.3s' }}
+                        style={{ opacity: hot ? 1 : 0.75, transition: 'opacity 0.3s' }}
                     >
                         <div
                             className="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-widest border whitespace-nowrap"
                             style={{
-                                background: hovered ? `${category.color}28` : 'rgba(0,0,0,0.55)',
-                                borderColor: hovered ? category.color : 'rgba(255,255,255,0.18)',
-                                color: hovered ? category.color : 'rgba(255,255,255,0.75)',
+                                background: hot ? `${category.color}28` : 'rgba(0,0,0,0.55)',
+                                borderColor: hot ? category.color : 'rgba(255,255,255,0.18)',
+                                color: hot ? category.color : 'rgba(255,255,255,0.75)',
                             }}
                         >
                             {category.name}
                         </div>
-                        {hovered && (
+                        {hot && (
                             <div
                                 className="text-[9px] mt-1 uppercase tracking-widest"
                                 style={{ color: 'rgba(255,255,255,0.4)' }}
