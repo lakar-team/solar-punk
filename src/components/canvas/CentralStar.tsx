@@ -75,7 +75,7 @@ export default function CentralStar() {
             <Html position={[0, 8, 0]} center style={{ pointerEvents: 'none' }}>
                 <div className={`pointer-events-none whitespace-nowrap text-sm font-bold transition-all duration-300 ${hovered ? 'text-amber-400 scale-110 drop-shadow-[0_0_8px_rgba(245,158,11,0.8)]' : 'text-white/90 drop-shadow-md'}`}>
                     {profile.name}
-                    <div className="text-[10px] text-amber-500/70 text-center">Click to view CV</div>
+                    <div className="text-[10px] text-amber-500/70 text-center">Start here: profile & CV</div>
                 </div>
             </Html>
         </group>
