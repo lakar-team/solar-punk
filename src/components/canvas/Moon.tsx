@@ -1,12 +1,13 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useRef, useState, useEffect } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { Sphere, Html } from '@react-three/drei';
 import * as THREE from 'three';
 import type { ThreeEvent } from '@react-three/fiber';
 import type { Project } from '@/data/projects';
 import { useStore } from '@/store/useStore';
+import { setClickableCursor } from '@/utils/cursor';
 
 interface MoonProps {
     project: Project;
@@ -20,6 +21,13 @@ export default function Moon({ project, moonIndex, totalMoons, categoryColor, ac
     const { setActivePlanet } = useStore();
     const groupRef = useRef<THREE.Group>(null);
     const [hovered, setHover] = useState(false);
+
+    // Rocket cursor while the pointer is over a moon that can be clicked.
+    useEffect(() => {
+        if (!(active && hovered)) return;
+        setClickableCursor(true);
+        return () => setClickableCursor(false);
+    }, [active, hovered]);
 
     // Evenly distribute start angles, then vary per moon to avoid clustering
     const startAngle = useRef((moonIndex / totalMoons) * Math.PI * 2).current;
@@ -80,7 +88,7 @@ export default function Moon({ project, moonIndex, totalMoons, categoryColor, ac
 
             {/* Label — only in active (lunar) view */}
             {active && (
-                <Html distanceFactor={10} center>
+                <Html distanceFactor={10} center style={{ pointerEvents: 'none' }}>
                     <div
                         className="pointer-events-none select-none text-center"
                         style={{ opacity: hovered ? 1 : 0.65, transition: 'opacity 0.2s' }}
