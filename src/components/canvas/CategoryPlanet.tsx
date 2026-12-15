@@ -9,7 +9,6 @@ import type { Category } from '@/data/projects';
 import { projects } from '@/data/projects';
 import { useStore } from '@/store/useStore';
 import Moon from './Moon';
-import PulseRing from './PulseRing';
 import { setClickableCursor } from '@/utils/cursor';
 
 interface CategoryPlanetProps {
@@ -53,7 +52,6 @@ export default function CategoryPlanet({ category }: CategoryPlanetProps) {
     // (Clicking it from the sun's panel or from a moon's panel brings its panel back.)
     const clickable = !(isLunarView && isFocused && !activePlanetId);
     const hot = hovered && clickable;
-    const showRing = !isLunarView || (isFocused && !!activePlanetId);
 
     const categoryProjects = projects.filter(p => p.category === category.id);
     const planetRadius = category.size * 0.4;
@@ -137,9 +135,6 @@ export default function CategoryPlanet({ category }: CategoryPlanetProps) {
                     />
                 </Sphere>
             )}
-
-            {/* Pulsing ring: shows the planet can be clicked (also on touch screens) */}
-            {showRing && <PulseRing radius={planetRadius * 1.15} color={category.color} boost={hot} />}
 
             {/* Point light for local illumination */}
             <pointLight
