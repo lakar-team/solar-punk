@@ -4,7 +4,8 @@ import { useStore } from '@/store/useStore';
 import { projects, categories } from '@/data/projects';
 import { profile } from '@/data/profile';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
-import { useState } from 'react';
+import { useState, useCallback, useSyncExternalStore } from 'react';
+import WelcomeCard from './WelcomeCard';
 import dynamic from 'next/dynamic';
 
 // Dynamic import to avoid SSR issues with Three.js
@@ -13,7 +14,20 @@ const SunPreview = dynamic(() => import('./SunPreview'), { ssr: false });
 const AiboPanel = dynamic(() => import('./AiboPanel'), { ssr: false });
 
 export default function HUD() {
-    const { activePlanetId, setActivePlanet, setFocusedPlanet, viewMode, setViewMode, focusedCategoryId, setFocusedCategory, returnToSolar } = useStore();
+    const { activePlanetId, setActivePlanet, setFocusedPlanet, viewMode, setViewMode, focusedCategoryId, setFocusedCategory, returnToSolar, introComplete } = useStore();
+    // 'auto' = not decided yet: show on first visit (once the intro is done), unless seen before.
+    const [welcomeChoice, setWelcomeChoice] = useState<'auto' | 'open' | 'closed'>('auto');
+    // localStorage read without setState-in-effect; server snapshot = "seen" so SSR shows nothing.
+    const welcomeSeen = useSyncExternalStore(
+        () => () => {},
+        () => { try { return !!localStorage.getItem('welcomeSeen'); } catch { return false; } },
+        () => true,
+    );
+    const welcomeOpen = welcomeChoice === 'open' || (welcomeChoice === 'auto' && introComplete && !welcomeSeen);
+    const closeWelcome = useCallback(() => {
+        setWelcomeChoice('closed');
+        try { localStorage.setItem('welcomeSeen', '1'); } catch {}
+    }, []);
     const [showNav, setShowNav] = useState(false);
     const reduceMotion = useReducedMotion();
     const [showGuide, setShowGuide] = useState(false);
@@ -107,7 +121,7 @@ export default function HUD() {
                 <div className="flex items-start gap-4">
                     <div>
                         <h1 className="text-xl md:text-2xl font-bold tracking-tighter text-white/90 uppercase">ADAM M. RAMAN</h1>
-                        <p className="text-xs tracking-widest text-amber-500 uppercase">System Status: Nominal</p>
+                        <p className="text-xs tracking-widest text-amber-500 uppercase">Architect · Energy engineer · AI tool builder</p>
                     </div>
                     {/* Navigate Button - in header to avoid collision */}
                     <button
@@ -119,10 +133,13 @@ export default function HUD() {
                 </div>
                 {/* Contact Links + Helper Hint */}
                 <div className="flex items-center gap-4">
-                    {!activePlanetId && (
-                        <div className="text-sm text-white/50 animate-pulse hidden md:block">
-                            Click the sun or a planet to explore
-                        </div>
+                    {!activePlanetId && !welcomeOpen && (
+                        <button
+                            onClick={() => setWelcomeChoice('open')}
+                            className="hidden md:block px-3 py-1.5 bg-black/80 border border-white/30 rounded-full text-xs uppercase tracking-widest text-white/80 hover:text-amber-400 hover:border-amber-500/30 transition-all"
+                        >
+                            How this works
+                        </button>
                     )}
                     <div className="flex items-center gap-3 pointer-events-auto">
                         <div className="relative">
@@ -188,6 +205,12 @@ export default function HUD() {
                     </div>
                 </div>
             </header>
+            <WelcomeCard
+                open={welcomeOpen && !activePlanetId && !focusedCategoryId}
+                onClose={closeWelcome}
+                onPickCategory={(id) => { closeWelcome(); setActivePlanet(null); setFocusedCategory(id); setViewMode('lunar'); }}
+                onPickSun={() => { closeWelcome(); setActivePlanet('cv-core'); }}
+            />
 
             {/* Lunar view breadcrumb — floats below header */}
             <AnimatePresence>

@@ -146,7 +146,7 @@ export default function CategoryPlanet({ category }: CategoryPlanetProps) {
 
             {/* Category label — solar view only */}
             {!isLunarView && (
-                <Html distanceFactor={15} center style={{ pointerEvents: 'none' }}>
+                <Html distanceFactor={90} position={[0, -(category.size + 1.2), 0]} center style={{ pointerEvents: 'none' }}>
                     <div
                         className="pointer-events-none select-none text-center"
                         style={{ opacity: hot ? 1 : 0.75, transition: 'opacity 0.3s' }}
