@@ -3,7 +3,7 @@
 import { useStore } from '@/store/useStore';
 import { projects, categories } from '@/data/projects';
 import { profile } from '@/data/profile';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { useState } from 'react';
 import dynamic from 'next/dynamic';
 
@@ -15,6 +15,7 @@ const AiboPanel = dynamic(() => import('./AiboPanel'), { ssr: false });
 export default function HUD() {
     const { activePlanetId, setActivePlanet, setFocusedPlanet, viewMode, setViewMode, focusedCategoryId, setFocusedCategory, returnToSolar } = useStore();
     const [showNav, setShowNav] = useState(false);
+    const reduceMotion = useReducedMotion();
     const [showGuide, setShowGuide] = useState(false);
     const [showEmailPopover, setShowEmailPopover] = useState(false);
     const [emailCopied, setEmailCopied] = useState(false);
@@ -369,24 +370,55 @@ export default function HUD() {
                                 {focusedCategory.description}
                             </p>
 
-                            {/* Project name chips */}
+                            {/* Project list — one row per project, each clearly tappable */}
                             <div>
-                                <p className="text-[10px] text-white/30 uppercase tracking-widest mb-3">Projects in this cluster</p>
-                                <div className="flex flex-wrap gap-2">
-                                    {focusedCategoryProjects.map(p => (
-                                        <button
+                                <p className="text-[11px] text-white/50 uppercase tracking-widest mb-3">Projects in this cluster</p>
+                                <ul className="flex flex-col gap-2">
+                                    {focusedCategoryProjects.map((p, i) => (
+                                        <motion.li
                                             key={p.id}
-                                            onClick={() => setActivePlanet(p.id)}
-                                            className="px-2.5 py-1 rounded-full text-xs border cursor-pointer transition-all hover:text-white"
-                                            style={{ borderColor: `${focusedCategory.color}28`, color: 'rgba(255,255,255,0.55)' }}
+                                            initial={reduceMotion ? false : { opacity: 0, x: -10 }}
+                                            animate={{ opacity: 1, x: 0 }}
+                                            transition={{ delay: reduceMotion ? 0 : 0.1 + i * 0.05, duration: 0.25 }}
                                         >
-                                            {p.name}
-                                            {p.status === 'in-progress' && (
-                                                <span className="ml-1 text-[9px] text-amber-400">WIP</span>
-                                            )}
-                                        </button>
+                                            <button
+                                                onClick={() => setActivePlanet(p.id)}
+                                                className="group relative flex w-full items-center gap-3 rounded-xl border px-4 py-3 text-left text-[15px] font-medium text-white/90 cursor-pointer transition-transform duration-200 hover:text-white active:scale-[0.98] focus-visible:outline-none motion-reduce:transition-none motion-reduce:active:scale-100"
+                                                style={{ borderColor: `${focusedCategory.color}55`, background: `${focusedCategory.color}12` }}
+                                            >
+                                                {/* Hover / keyboard-focus highlight */}
+                                                <span
+                                                    aria-hidden="true"
+                                                    className="pointer-events-none absolute inset-0 rounded-xl opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none"
+                                                    style={{ background: `${focusedCategory.color}26`, boxShadow: `inset 0 0 0 1px ${focusedCategory.color}b3` }}
+                                                />
+                                                <span
+                                                    aria-hidden="true"
+                                                    className="relative h-2 w-2 shrink-0 rounded-full"
+                                                    style={{ background: focusedCategory.color }}
+                                                />
+                                                <span className="relative flex-1 leading-snug">{p.name}</span>
+                                                {p.status === 'in-progress' && (
+                                                    <span className="relative shrink-0 rounded border border-amber-400/40 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-amber-400">
+                                                        WIP
+                                                    </span>
+                                                )}
+                                                <svg
+                                                    aria-hidden="true"
+                                                    viewBox="0 0 24 24"
+                                                    fill="none"
+                                                    stroke="currentColor"
+                                                    strokeWidth="2"
+                                                    strokeLinecap="round"
+                                                    strokeLinejoin="round"
+                                                    className="relative h-4 w-4 shrink-0 text-white/70 transition-transform duration-200 group-hover:translate-x-1 group-hover:text-white group-active:translate-x-1.5 motion-reduce:transition-none"
+                                                >
+                                                    <path d="M5 12h14M13 6l6 6-6 6" />
+                                                </svg>
+                                            </button>
+                                        </motion.li>
                                     ))}
-                                </div>
+                                </ul>
                             </div>
 
                             {/* Spacer */}
