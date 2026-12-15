@@ -4,7 +4,7 @@ import { useStore } from '@/store/useStore';
 import { projects, categories } from '@/data/projects';
 import { profile } from '@/data/profile';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
-import { useState, useCallback, useSyncExternalStore } from 'react';
+import { useState } from 'react';
 import WelcomeCard from './WelcomeCard';
 import dynamic from 'next/dynamic';
 
@@ -14,21 +14,9 @@ const SunPreview = dynamic(() => import('./SunPreview'), { ssr: false });
 const AiboPanel = dynamic(() => import('./AiboPanel'), { ssr: false });
 
 export default function HUD() {
-    const { activePlanetId, setActivePlanet, setFocusedPlanet, viewMode, setViewMode, focusedCategoryId, setFocusedCategory, returnToSolar, introComplete } = useStore();
-    // 'auto' = not decided yet: show on first visit (once the intro is done), unless seen before.
-    const [welcomeChoice, setWelcomeChoice] = useState<'auto' | 'open' | 'closed'>('auto');
-    // localStorage read without setState-in-effect; server snapshot = "seen" so SSR shows nothing.
-    const welcomeSeen = useSyncExternalStore(
-        () => () => {},
-        () => { try { return !!localStorage.getItem('welcomeSeen'); } catch { return false; } },
-        () => true,
-    );
-    const welcomeOpen = welcomeChoice === 'open' || (welcomeChoice === 'auto' && introComplete && !welcomeSeen);
-    const closeWelcome = useCallback(() => {
-        setWelcomeChoice('closed');
-        try { localStorage.setItem('welcomeSeen', '1'); } catch {}
-    }, []);
-    const [showNav, setShowNav] = useState(false);
+    const { activePlanetId, setActivePlanet, setFocusedPlanet, viewMode, setViewMode, focusedCategoryId, setFocusedCategory, returnToSolar } = useStore();
+    // Opens only when the visitor clicks "How this works". Nothing is remembered between visits.
+    const [welcomeOpen, setWelcomeOpen] = useState(false);
     const reduceMotion = useReducedMotion();
     const [showGuide, setShowGuide] = useState(false);
     const [showEmailPopover, setShowEmailPopover] = useState(false);
@@ -123,19 +111,12 @@ export default function HUD() {
                         <h1 className="text-xl md:text-2xl font-bold tracking-tighter text-white/90 uppercase">ADAM M. RAMAN</h1>
                         <p className="text-xs tracking-widest text-amber-500 uppercase">Architect · Energy engineer · AI tool builder</p>
                     </div>
-                    {/* Navigate Button - in header to avoid collision */}
-                    <button
-                        onClick={() => setShowNav(!showNav)}
-                        className="px-3 py-1.5 md:px-4 md:py-2 bg-black/80 backdrop-blur-md border border-white/30 rounded-full text-xs uppercase tracking-widest text-white hover:text-amber-400 hover:border-amber-500/30 transition-all shadow-lg"
-                    >
-                        {showNav ? '✕ Close' : '☰ Navigate'}
-                    </button>
                 </div>
                 {/* Contact Links + Helper Hint */}
                 <div className="flex items-center gap-4">
                     {!activePlanetId && !welcomeOpen && (
                         <button
-                            onClick={() => setWelcomeChoice('open')}
+                            onClick={() => setWelcomeOpen(true)}
                             className="hidden md:block px-3 py-1.5 bg-black/80 border border-white/30 rounded-full text-xs uppercase tracking-widest text-white/80 hover:text-amber-400 hover:border-amber-500/30 transition-all"
                         >
                             How this works
@@ -207,9 +188,9 @@ export default function HUD() {
             </header>
             <WelcomeCard
                 open={welcomeOpen && !activePlanetId && !focusedCategoryId}
-                onClose={closeWelcome}
-                onPickCategory={(id) => { closeWelcome(); setActivePlanet(null); setFocusedCategory(id); setViewMode('lunar'); }}
-                onPickSun={() => { closeWelcome(); setActivePlanet('cv-core'); }}
+                onClose={() => setWelcomeOpen(false)}
+                onPickCategory={(id) => { setWelcomeOpen(false); setActivePlanet(null); setFocusedCategory(id); setViewMode('lunar'); }}
+                onPickSun={() => { setWelcomeOpen(false); setActivePlanet('cv-core'); }}
             />
 
             {/* Lunar view breadcrumb — floats below header */}
@@ -288,6 +269,26 @@ export default function HUD() {
                                 </h2>
                                 <p className="text-lg text-amber-200/80">{profile.title}</p>
                                 <p className="text-sm text-amber-400/60 mt-1">{profile.tagline}</p>
+                            </div>
+
+                            {/* CVs & downloads */}
+                            <div className="space-y-2">
+                                <div className="text-[10px] uppercase tracking-widest text-amber-500/60">CVs &amp; downloads</div>
+                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                    <a href="/cv/tech" target="_blank" rel="noopener noreferrer"
+                                        className="flex flex-col rounded-lg border border-amber-500/40 bg-amber-500/10 px-4 py-3 text-left transition-colors hover:bg-amber-500/20 hover:border-amber-400">
+                                        <span className="text-sm font-bold text-amber-300">CV: Tech</span>
+                                        <span className="text-xs text-white/60">Software, AI &amp; engineering tools</span>
+                                    </a>
+                                    <a href="/cv/aec" target="_blank" rel="noopener noreferrer"
+                                        className="flex flex-col rounded-lg border border-amber-500/40 bg-amber-500/10 px-4 py-3 text-left transition-colors hover:bg-amber-500/20 hover:border-amber-400">
+                                        <span className="text-sm font-bold text-amber-300">CV: Architecture &amp; MEP</span>
+                                        <span className="text-xs text-white/60">Built environment &amp; building energy</span>
+                                    </a>
+                                </div>
+                                <p className="text-xs text-white/50">
+                                    Each CV opens in a new tab and prints cleanly to PDF. <a href="/guide" target="_blank" rel="noopener noreferrer" className="underline decoration-white/30 underline-offset-2 hover:text-amber-300">Portfolio guide</a>
+                                </p>
                             </div>
 
                             <div className="h-px w-full bg-gradient-to-r from-amber-500/30 to-transparent" />
@@ -664,60 +665,6 @@ export default function HUD() {
                                     })()}
                                 </div>
                             )}
-                        </div>
-                    </motion.div>
-                )}
-            </AnimatePresence>
-
-            {/* Navigation Panel - Opens below header */}
-            <AnimatePresence>
-                {showNav && (
-                    <motion.div
-                        initial={{ y: '-20px', opacity: 0 }}
-                        animate={{ y: 0, opacity: 1 }}
-                        exit={{ y: '-20px', opacity: 0 }}
-                        transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-                        className="pointer-events-auto fixed top-20 md:top-24 left-4 md:left-12 z-30 w-[calc(100vw-2rem)] md:w-72 max-h-[60vh] overflow-y-auto bg-black/90 backdrop-blur-md border border-white/20 rounded-lg p-4 shadow-2xl"
-                    >
-                        <div className="mb-3 text-xs uppercase tracking-widest text-white/50">Quick Navigation</div>
-
-                        {/* Sun/CV */}
-                        <button
-                            onClick={() => { setActivePlanet('cv-core'); setShowNav(false); }}
-                            className={`w-full text-left px-3 py-3 rounded transition-all flex items-center justify-between group ${activePlanetId === 'cv-core' ? 'bg-amber-500/20 text-amber-400 border border-amber-500/50' : 'text-amber-500/80 hover:bg-amber-500/10 border border-amber-500/10'}`}
-                        >
-                            <div className="flex items-center gap-3">
-                                <span className="text-lg">☀️</span>
-                                <span className="text-sm font-bold tracking-tight">Core Profile (CV)</span>
-                            </div>
-                        </button>
-
-                        {/* Planets - Direct open for mobile friendliness */}
-                        <div className="space-y-1 mt-3">
-                            {projects.map((project, index) => (
-                                <button
-                                    key={project.id}
-                                    onClick={() => {
-                                        setActivePlanet(project.id);
-                                        setShowNav(false);
-                                    }}
-                                    className={`w-full text-left px-3 py-3 rounded transition-all flex items-center justify-between group ${activePlanetId === project.id ? 'bg-white/10 text-white' : 'text-white/60 hover:bg-white/5 hover:text-white'}`}
-                                >
-                                    <div className="flex items-center gap-3">
-                                        <span className="text-[10px] font-mono opacity-50 group-hover:opacity-100 transition-opacity">{(index + 1).toString().padStart(2, '0')}</span>
-                                        <div className="flex flex-col">
-                                            <span className="text-sm font-bold tracking-tight">
-                                                {project.name}
-                                                {project.status === 'in-progress' && <span className="ml-2 text-[10px] text-amber-500 font-normal">(WIP)</span>}
-                                            </span>
-                                            <span className="text-[9px] uppercase tracking-widest opacity-40 group-hover:opacity-60 transition-opacity">{project.type}</span>
-                                        </div>
-                                    </div>
-                                    {activePlanetId === project.id && (
-                                        <div className="w-1.5 h-1.5 rounded-full bg-amber-500 shadow-[0_0_8px_#f59e0b]" />
-                                    )}
-                                </button>
-                            ))}
                         </div>
                     </motion.div>
                 )}
