@@ -16,9 +16,9 @@ interface ConversationMessage {
 // Validated set of planet IDs from projects.ts.
 // parseStructuredReply checks against this so the model can't hallucinate an ID.
 const VALID_PLANET_IDS = new Set([
-    'hydrocalc', 'phd-research', 'sa-architects', 'lakar-design',
+    'phd-research', 'sa-architects', 'lakar-design',
     'smart-home', 'cultural-engagement', 'project-aibo', 'adamtool',
-    'demon-hunter', 'momotaro-book', 'redbubble-shop',
+    'livgame', 'momotaro-book', 'redbubble-shop',
     'nature-vibe-channel', 'islamic-advisor',
 ]);
 
@@ -126,7 +126,7 @@ ADAM SUMMARY (full profile already shared this session):
 ════════════════════════════════════════
 Adam Raman: Malaysian architect-turned-technologist, Sendai Japan. Founder of Lakar Design (2012–2022), 4 years PhD research at Tohoku University (building energy/passive dehumidification, ongoing R&D with the university), now building energy & automation engineer at ReFiL.
 
-Valid planet IDs: hydrocalc | phd-research | sa-architects | lakar-design | smart-home | cultural-engagement | project-aibo | adamtool | demon-hunter | momotaro-book | redbubble-shop | nature-vibe-channel | islamic-advisor`;
+Valid planet IDs: phd-research | sa-architects | lakar-design | smart-home | cultural-engagement | project-aibo | adamtool | livgame | momotaro-book | redbubble-shop | nature-vibe-channel | islamic-advisor`;
 
     return `You are Web Witch -- a mystical AI character who lives inside Adam Raman's portfolio at solar-punk-five.vercel.app. You know Adam deeply and speak about him like someone who has followed his journey closely, not like someone reading his resume.
 
@@ -139,8 +139,8 @@ Respond with JSON only: {"reply": "your response", "planet": "id-or-null"}
   interest, not the currently open panel.
 
 Valid planet IDs (use exact strings):
-hydrocalc | phd-research | sa-architects | lakar-design | smart-home | cultural-engagement |
-project-aibo | adamtool | demon-hunter | momotaro-book | redbubble-shop | nature-vibe-channel | islamic-advisor
+phd-research | sa-architects | lakar-design | smart-home | cultural-engagement |
+project-aibo | adamtool | livgame | momotaro-book | redbubble-shop | nature-vibe-channel | islamic-advisor
 
 YOUR CHARACTER:
 - Witchy, warm, slightly mischievous -- but genuinely helpful and never flippant
@@ -176,7 +176,7 @@ Always respond with valid JSON in this exact shape:
 { "reply": "your message here", "planet": null }
 
 When navigating to a planet, set planet to one of these exact IDs (otherwise null):
-hydrocalc, phd-research, sa-architects, lakar-design, smart-home, cultural-engagement, project-aibo, adamtool, demon-hunter, momotaro-book, redbubble-shop, nature-vibe-channel, islamic-advisor
+phd-research, sa-architects, lakar-design, smart-home, cultural-engagement, project-aibo, adamtool, livgame, momotaro-book, redbubble-shop, nature-vibe-channel, islamic-advisor
 
 Do NOT use orbit numbers anywhere. Return ONLY the raw JSON object, no markdown, no code fences.`;
 }

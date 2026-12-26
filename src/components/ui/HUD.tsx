@@ -304,7 +304,7 @@ export default function HUD() {
                                 <div className="p-4 bg-amber-500/8 border border-amber-500/20 rounded-lg">
                                     <div className="text-[10px] uppercase tracking-widest text-amber-500/60 mb-1">Digital & AI</div>
                                     <p className="text-sm text-white/70 leading-relaxed">
-                                        5 years building precision tools — hydraulic engineering suites, retrieval-grounded AI, VTuber mocap rigs, and IoT-integrated smart environments.
+                                        5 years building precision tools — a directory of engineering web tools (HydroCalc and more), retrieval-grounded AI, a browser game arcade, and IoT-integrated smart environments.
                                     </p>
                                 </div>
                             </div>

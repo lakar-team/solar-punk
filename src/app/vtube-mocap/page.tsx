@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { projects } from '@/data/projects';
+import { retiredProjects } from '@/data/projects';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 };
 
 export default function VTubeMocapPage() {
-    const project = projects.find(p => p.id === 'vtube-mocap')!;
+    const project = retiredProjects.find(p => p.id === 'vtube-mocap')!;
 
     return (
         <div className="min-h-screen bg-[#08080f] text-white overflow-x-hidden">
