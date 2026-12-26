@@ -304,7 +304,7 @@ export default function HUD() {
                                 <div className="p-4 bg-amber-500/8 border border-amber-500/20 rounded-lg">
                                     <div className="text-[10px] uppercase tracking-widest text-amber-500/60 mb-1">Digital & AI</div>
                                     <p className="text-sm text-white/70 leading-relaxed">
-                                        5 years building precision tools — hydraulic engineering suites, retrieval-grounded AI, VTuber mocap rigs, and IoT-integrated smart environments.
+                                        5 years building precision tools — a directory of engineering web tools (HydroCalc and more), retrieval-grounded AI, a browser game arcade, and IoT-integrated smart environments.
                                     </p>
                                 </div>
                             </div>
@@ -519,6 +519,30 @@ export default function HUD() {
                             <p className="text-lg text-gray-300 leading-relaxed">
                                 {activeProject.description}
                             </p>
+
+                            {/* Featured screenshots — large, uncropped, with captions */}
+                            {activeProject.featuredShots && activeProject.featuredShots.length > 0 && (
+                                <div className="mt-4 space-y-4">
+                                    {activeProject.featuredShots.map((shot, i) => (
+                                        <figure key={i} className="m-0">
+                                            <a
+                                                href={shot.href ?? '#'}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="block overflow-hidden rounded-lg border border-white/15 bg-black/30 transition-colors hover:border-amber-500/50"
+                                            >
+                                                <img
+                                                    src={shot.src}
+                                                    alt={shot.caption}
+                                                    className="block h-auto w-full"
+                                                    loading="lazy"
+                                                />
+                                            </a>
+                                            <figcaption className="mt-1.5 text-xs leading-snug text-white/60">{shot.caption}</figcaption>
+                                        </figure>
+                                    ))}
+                                </div>
+                            )}
 
                             {/* Inline image gallery */}
                             {activeProject.images && activeProject.images.length > 0 && (

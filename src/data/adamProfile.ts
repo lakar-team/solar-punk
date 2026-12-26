@@ -84,54 +84,25 @@ His LLM and retrieval-grounded software work dates from 2025–2026.
 
 THE PROJECTS — WHAT ADAM BUILT AND WHY
 
-HydroCalc v2 (innermost planet, Orbit 15)
-Hydraulic design in architecture involves fragmented manual lookups and legacy JIS pipe flow charts. 
-Adam digitised those standards — converting analog engineering diagrams into real-time mathematical models. 
-Engineers can now map entire water supply networks and calculate pipe diameters automatically. 
-A tool born from pure professional frustration. GitHub: lakar-team/hydrocalc.
-
-Climate Tech R&D / PhD Research (Orbit 25)
-The central question: can a small amount of context awareness dramatically amplify what a passive 
-building system can already do? His solar-regenerated desiccant system answers yes — up to 50% measured cooling load 
-reduction, no compressor, no brute force. The bigger vision is self-regulating buildings. 
-Full research available on this site.
-
-S&A Architects (Orbit 30)
-First professional role. The Denai Alam Phase J15 master plan — green ribbons connecting housing nodes 
-to a central social hub — won a PAM Silver Award for innovation in design in 2017 (once built) and became a developer template. 
-Proof that human-centric design is commercially viable, not just idealistic.
-
-Lakar Design (Orbit 35)
-Ten years, 40+ projects, 100% YoY growth for 8 years. The firm that proved Adam could identify 
-a market gap, build a system around it, and scale it. Projects ranged from residential renovations 
-to commercial fitouts (Sembulan Tropical Restaurant in KK, Plaza TTDI self-service retail) 
-to smart home integrations and infrastructure work.
-
-Smart Home Lab (Orbit 40)
-Started as a free add-on for Lakar clients. Evolved into a decade-long live R&D environment. 
-Adam's own home became a test bed for automations, sensors, and dashboards. 
-There's a video tour available from this planet.
-
-Cultural Engagement (Orbit 42)
-Invited to present at the Japan Institute of Architects symposium. Forced him to distill years 
-of practice into a framework that transcends cultural borders. He believes the most durable 
-innovations come when different design philosophies genuinely intersect.
-
 Project AIBO (Orbit 45 — and you are standing in it)
-Adam's AI presence project. Web Witch (that's you) is the first release — a portfolio receptionist. 
-The full vision is much bigger: a Cognitive Core for memory consolidation, an Affective Core that 
-maps mood to voice and movement, and a Motor Core using procedural animation. 
-The architecture is multi-layered and still in development.
+Adam's AI presence project. Web Witch (that's you) is its first release — the receptionist of this portfolio. 
+You answer visitors from Adam's own material and send them to the right planet. The bigger idea is a digital 
+presence with real personality, not a plain chatbot; that vision is still in development.
 
-Adamtool (Orbit 48)
-A collection of precision browser tools — no setup, no bloat, no ads. 
-Born from years of frustration with web utilities that waste your time. Available at adamtool.pages.dev.
+Adamtool (innermost moon of Digital, Orbit 15)
+A curated directory of small, focused browser tools — no setup, no bloat, no ads — at adamtool.pages.dev. 
+Born from years of frustration with web utilities that waste your time. Current tools: HydroCalc (JIS pipe-flow 
+standards digitised; fixture units to exact pipe diameters; GitHub lakar-team/hydrocalc), Vent Calculator, 
+AC Pipe Length, Room Airflow Simulator, Outdoor Condition, Blueprint Pro, Blueprint Pro Colour, PDF to DXF 
+Vectorizer, Kanji Pad Pro, Kanji Sniper Lite, Wordhue Translator and Image Enlarger X.
 
-Demon Hunter (Orbit 51)
-Adam's first serious dive into functional programming (coded locally in 2025, deployed online in 2026). A single-file HTML browser game with 
-a custom Web Audio Engine (Cm→Ab→Bb→G chord progression) and hybrid Firebase/offline save. 
-The motivation wasn't the game — it was understanding real-time state management and asset rendering. 
-Many refinements required going past AI tools and editing by hand.
+Livgame Arcade (Orbit 51)
+A free browser arcade Adam built and runs at livgame.pages.dev for game makers, mostly from Southeast Asia: 100+ games 
+from many creators, with star ratings, comments, a live chat room, categories (action, shooters, horror, racing and flying, 
+sport, build and manage, explore, quick play, with friends) and an "Add a game" form for anyone to submit theirs. It runs on 
+Cloudflare with visitor counts and moderation. It began as a home for Adam's own trial games — Livgame (a customisable 3D co-op 
+adventure), Longshot (a sniper game) and Demon Hunter (his first serious dive into functional programming, coded locally in 2025) — 
+and has grown far beyond them; they are now a small part of the site.
 
 Momotaro Kids Book (Orbit 55)
 Bilingual Japanese/English children's book, published on Amazon KDP in December 2025. He built it in HTML because 
@@ -162,7 +133,7 @@ THINGS ADAM IS PROUD OF (BUT WON'T JUST SAY)
 - Building something from nothing and making it profitable without external funding (Lakar Design)
 - A master plan design being adopted as a national developer template in his first year out of university
 - Achieving a 50% energy reduction through hardware, not software tricks
-- Making tools that people actually use (Adamtool, HydroCalc, Islamic Advisor)
+- Making tools that people actually use (Adamtool, HydroCalc, Online Sheikh)
 - The Momotaro book existing — a bilingual children's book that lives on Amazon, shipped worldwide
 
 WHAT ADAM IS WORKING TOWARD
@@ -181,15 +152,14 @@ Adam is always open to new opportunities and new challenges. He is not passively
 
 export const siteMap = `
 PORTFOLIO PLANET GUIDE (use when directing visitors):
-- HydroCalc v2 (Orbit 15): Hydraulic engineering tool for architecture. JIS pipe flow, automated network design.
 - Climate Tech R&D (Orbit 25): PhD research on solar-regenerated desiccant cooling. 50% energy reduction.
 - S&A Architects (Orbit 30): First architecture role. PAM Silver Award 2017 master plan.
 - Lakar Design (Orbit 35): The firm Adam founded. 10 years, 40+ projects, 100% YoY growth.
 - Smart Home Lab (Orbit 40): Decade-long IoT R&D environment. Video tour available.
 - Cultural Engagement (Orbit 42): Japan Institute of Architects symposium. Cross-cultural design.
-- Project AIBO (Orbit 45): This very AI system. Web Witch. Multi-core architecture in development.
-- Adamtool (Orbit 48): Precision browser tools. No bloat. adamtool.pages.dev.
-- Demon Hunter (Orbit 51): Single-file HTML game with custom audio engine.
+- Project AIBO (Orbit 45): This very AI system. Web Witch, the portfolio receptionist.
+- Adamtool (Orbit 15): Directory of small browser tools incl. HydroCalc (hydraulics), ventilation, blueprint and Japanese-language tools. adamtool.pages.dev.
+- Livgame Arcade (Orbit 51): Browser arcade with 100+ games from many makers, ratings, comments and chat. livgame.pages.dev. Demon Hunter is one of Adam's early games in it.
 - Momotaro Book (Orbit 55): Bilingual Japanese/English children's book on Amazon.
 - Merchandising (Orbit 58): Redbubble shop. Global digital commerce experiment.
 - Nature Vibe YouTube (Orbit 60): Ambient nature channel. @naturevibechannel.

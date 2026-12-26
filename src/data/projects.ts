@@ -23,6 +23,7 @@ export interface Project {
     sidebarScreenshot?: string; // A dedicated screenshot for the sidebar preview only
     hideEmbed?: boolean; // When true, don't show the live site preview (iframe/PDF)
     secondaryLinks?: { label: string; url: string }[]; // Additional non-PDF resource links
+    featuredShots?: { src: string; caption: string; href?: string }[]; // Large, uncropped screenshots with captions shown above the gallery
 }
 
 export interface Category {
@@ -85,30 +86,6 @@ export const categories: Category[] = [
 ];
 
 export const projects: Project[] = [
-    {
-        id: 'hydrocalc',
-        name: 'HydroCalc v2',
-        type: 'work',
-        category: 'digital',
-        size: 8,
-        texture: 'planet-tech',
-        texturePath: '/textures/planet-tech.png',
-        emissiveColor: '#3b82f6',
-        status: 'complete',
-        description: 'The problem was clear — hydraulic design in architecture is buried under fragmented manual lookups and JIS pipe flow charts that belong in a spreadsheet, not a professional workflow. I set out to digitize those legacy standards, converting analog engineering diagrams into precise mathematical models powering real-time calibration. The result is a suite where engineers can map entire water supply networks and automate the journey from fixture units to exact pipe diameters.',
-        orbitRadius: 15,
-        orbitSpeed: 0.5,
-        link: '/apps/hydrocalc/index.html',
-        keyFacts: [
-            'Digitizes JIS B 8364 pipe flow standards',
-            'Real-time sizing: fixture units → exact pipe diameters',
-            'Maps full building water supply networks',
-        ],
-        secondaryLinks: [
-            { label: 'JIS Hydraulic Engine', url: 'https://github.com/lakar-team/hydrocalc' },
-            { label: 'Documentation', url: 'https://github.com/lakar-team/hydrocalc#readme' },
-        ],
-    },
     {
         id: 'building-energy',
         name: 'Building Energy',
@@ -327,6 +304,36 @@ export const projects: Project[] = [
         detailPage: '/teaching/malaysia-japan-bridge',
     },
     {
+        id: 'adamtool',
+        name: 'Adamtool',
+        type: 'hobby',
+        category: 'digital',
+        size: 8,
+        texture: 'planet-lava',
+        texturePath: '/textures/planet-desert.png',
+        emissiveColor: '#ef4444',
+        status: 'complete',
+        description: 'I was tired of bloated, ad-heavy web utilities that demand setups just to do a simple job. Adamtool is my answer: a curated directory of small, focused browser tools built for real workflows, mostly from my own work in building services and Japan life. It includes HydroCalc, the hydraulic suite that digitises JIS pipe-flow standards and takes fixture units to exact pipe diameters. Every tool is self-contained and fast, and does exactly what it says.',
+        orbitRadius: 15,
+        orbitSpeed: 0.5,
+        link: 'https://adamtool.pages.dev/',
+        keyFacts: [
+            'Japanese: Wordhue Translator, Kanji Pad Pro, Kanji Sniper Lite',
+            'Building services: Room Airflow Simulator, HydroCalc, Vent Calculator, AC Pipe Length, Outdoor Condition',
+            'Drawings: Blueprint Pro, Blueprint Pro Colour, PDF to DXF Vectorizer',
+            'Images: Image Enlarger X (up to 8x)',
+        ],
+        featuredShots: [
+            { src: '/textures/shots/wordhue.jpg', caption: 'Wordhue: Japanese split into words and coloured by grammar role, with furigana, romaji and English linked to each word.', href: 'https://adamtool.pages.dev/apps/wordhue/' },
+            { src: '/textures/shots/room-airflow.jpg', caption: 'Room Airflow Simulator: sketch a room, place the air conditioner, grilles and beds, and watch air speed, temperature and air age in plan and 3D.', href: 'https://adamtool.pages.dev/apps/room-airflow/' },
+        ],
+        images: ['/textures/shots/adamtool-home.jpg', '/textures/shots/hydrocalc.jpg'],
+        secondaryLinks: [
+            { label: 'HydroCalc (try it)', url: '/apps/hydrocalc/index.html' },
+            { label: 'HydroCalc source', url: 'https://github.com/lakar-team/hydrocalc' },
+        ],
+    },
+    {
         id: 'project-aibo',
         name: 'Project Aibo',
         type: 'work',
@@ -336,7 +343,7 @@ export const projects: Project[] = [
         texturePath: '/textures/planet-tech.png',
         emissiveColor: '#fef08a',
         status: 'complete',
-        description: 'I wanted to create a digital presence with real personality — not a chatbot, but something that felt alive. The full vision is a multi-core architecture: a Cognitive Core for memory consolidation, an Affective Core that maps mood to voice and movement, and a Motor Core using procedural animation. That system is still in development. What you see on this portfolio is a focused first release — a generative AI receptionist designed to guide visitors through my work.',
+        description: 'Aibo is the receptionist of this portfolio. Ask it about my work, my background or which project to look at first, and it answers from my own material and can take you straight to the right planet. It is a focused first release of a larger idea: a digital presence with real personality rather than a plain chatbot.',
         orbitRadius: 45,
         orbitSpeed: 0.14,
         link: 'https://project-aibo.vercel.app/',
@@ -344,35 +351,32 @@ export const projects: Project[] = [
         hideEmbed: true,
     },
     {
-        id: 'adamtool',
-        name: 'Adamtool',
+        id: 'livgame',
+        name: 'Livgame Arcade',
         type: 'hobby',
         category: 'digital',
         size: 6,
-        texture: 'planet-lava',
-        texturePath: '/textures/planet-desert.png',
-        emissiveColor: '#ef4444',
-        status: 'complete',
-        description: 'I found myself constantly frustrated by bloated, ad-heavy web utilities that demanded complicated setups just to perform simple tasks. The problem wasn\'t a lack of tools, but a lack of intent. I decided to build Adamtool as a personal sanctuary of precision utilities—a curated collection of smart, focused applications crafted for real workflows. By keeping everything self-contained and fast, the project proved that software doesn\'t need to be noisy to be effective; it just needs to do exactly what it says.',
-        orbitRadius: 48,
-        orbitSpeed: 0.12,
-        link: 'https://adamtool.pages.dev/',
-    },
-    {
-        id: 'demon-hunter',
-        name: 'Demon Hunter',
-        type: 'hobby',
-        category: 'digital',
-        size: 5,
         texture: 'planet-ice',
         texturePath: '/textures/planet-arctic.png',
         emissiveColor: '#22d3ee',
         status: 'complete',
-        description: 'Demon Hunter was my first real plunge into functional programming. The motivation wasn\'t to make a game — it was to understand how complex real-time interactions like combat logic, state management, and asset rendering could live within a single-file HTML environment. Many refinements required stepping past AI tools entirely, editing the code by hand to achieve the precise feel and behaviour I had envisioned.',
+        description: 'Livgame Arcade is a free browser arcade I run for game makers, mostly from Southeast Asia: over a hundred games from many creators, each playable in a tap, with star ratings, comments, a live chat room, category filters and an "Add a game" form for anyone to submit their own. I built the arcade itself on Cloudflare, with visitor counts, moderation and a stats dashboard. It began as a place for my own trial games, Livgame, Longshot and Demon Hunter, and has since grown far beyond them; those three are now a small corner of the site.',
         orbitRadius: 51,
         orbitSpeed: 0.1,
-        link: '/games/demon-hunter.html',
-        image: '/textures/demon-hunter.png',
+        link: 'https://livgame.pages.dev/',
+        keyFacts: [
+            '100+ games by many makers, from racing and sport to horror and build-and-manage',
+            'Ratings, comments, live chat and "Add a game" for creators',
+            'Visitors from Malaysia, Indonesia, Singapore and beyond',
+            'My own trial games (Livgame, Longshot, Demon Hunter) started it',
+        ],
+        featuredShots: [
+            { src: '/textures/shots/livgame-lobby.jpg', caption: 'The arcade lobby: popular games in the spotlight, search, categories and sorting.', href: 'https://livgame.pages.dev/' },
+            { src: '/textures/shots/livgame-games.jpg', caption: 'Game cards from many makers, each with a rating, player count and comments.', href: 'https://livgame.pages.dev/' },
+        ],
+        secondaryLinks: [
+            { label: 'Demon Hunter', url: 'https://livgame.pages.dev/demon-hunter/' },
+        ],
     },
     {
         id: 'momotaro-book',
@@ -423,6 +427,25 @@ export const projects: Project[] = [
         link: 'https://www.youtube.com/@naturevibechannel',
     },
     {
+        id: 'islamic-advisor',
+        name: 'Online Sheikh AI',
+        type: 'work',
+        category: 'digital',
+        size: 5,
+        texture: 'planet-forest',
+        texturePath: '/textures/planet-forest.png',
+        emissiveColor: '#10b981',
+        status: 'complete',
+        description: 'I built this to solve a fundamental problem with AI information integrity — standard LLMs generate confident answers with no accountability for truth. To move past the black box, I implemented a Retrieval-Augmented Generation workflow that forces the model to query verified scholarly APIs before constructing any response. Every answer goes through a decision loop: intent analysis, source retrieval, then a cross-reference check to prevent hallucination. The AI cites before it speaks.',
+        orbitRadius: 64,
+        orbitSpeed: 0.04,
+        link: 'https://islamic-advisor.pages.dev',
+    },
+];
+
+// Not shown in the solar system any more, but the detail page (/vtube-mocap) stays live for existing links.
+export const retiredProjects: Project[] = [
+    {
         id: 'vtube-mocap',
         name: 'VTube Mocap',
         type: 'hobby',
@@ -445,20 +468,5 @@ export const projects: Project[] = [
         secondaryLinks: [
             { label: 'Launch App →', url: 'https://vtubemaker.pages.dev/' },
         ],
-    },
-    {
-        id: 'islamic-advisor',
-        name: 'Online Sheikh AI',
-        type: 'work',
-        category: 'digital',
-        size: 5,
-        texture: 'planet-forest',
-        texturePath: '/textures/planet-forest.png',
-        emissiveColor: '#10b981',
-        status: 'complete',
-        description: 'I built this to solve a fundamental problem with AI information integrity — standard LLMs generate confident answers with no accountability for truth. To move past the black box, I implemented a Retrieval-Augmented Generation workflow that forces the model to query verified scholarly APIs before constructing any response. Every answer goes through a decision loop: intent analysis, source retrieval, then a cross-reference check to prevent hallucination. The AI cites before it speaks.',
-        orbitRadius: 64,
-        orbitSpeed: 0.04,
-        link: 'https://islamic-advisor.pages.dev',
     },
 ];
