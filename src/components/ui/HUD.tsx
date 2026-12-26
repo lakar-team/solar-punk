@@ -520,6 +520,30 @@ export default function HUD() {
                                 {activeProject.description}
                             </p>
 
+                            {/* Featured screenshots — large, uncropped, with captions */}
+                            {activeProject.featuredShots && activeProject.featuredShots.length > 0 && (
+                                <div className="mt-4 space-y-4">
+                                    {activeProject.featuredShots.map((shot, i) => (
+                                        <figure key={i} className="m-0">
+                                            <a
+                                                href={shot.href ?? '#'}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="block overflow-hidden rounded-lg border border-white/15 bg-black/30 transition-colors hover:border-amber-500/50"
+                                            >
+                                                <img
+                                                    src={shot.src}
+                                                    alt={shot.caption}
+                                                    className="block h-auto w-full"
+                                                    loading="lazy"
+                                                />
+                                            </a>
+                                            <figcaption className="mt-1.5 text-xs leading-snug text-white/60">{shot.caption}</figcaption>
+                                        </figure>
+                                    ))}
+                                </div>
+                            )}
+
                             {/* Inline image gallery */}
                             {activeProject.images && activeProject.images.length > 0 && (
                                 <div className={`mt-4 grid gap-2 ${activeProject.images.length === 1 ? 'grid-cols-1' : 'grid-cols-2'}`}>

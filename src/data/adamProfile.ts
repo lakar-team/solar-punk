@@ -96,12 +96,13 @@ standards digitised; fixture units to exact pipe diameters; GitHub lakar-team/hy
 AC Pipe Length, Room Airflow Simulator, Outdoor Condition, Blueprint Pro, Blueprint Pro Colour, PDF to DXF 
 Vectorizer, Kanji Pad Pro, Kanji Sniper Lite, Wordhue Translator and Image Enlarger X.
 
-Livgame (Orbit 51)
-A small browser arcade Adam built and runs at livgame.pages.dev: a lobby of games with visitor counts, star ratings, 
-comments and live chat, on Cloudflare. It hosts his own games — Livgame (a customisable 3D co-op adventure), Longshot 
-(a sniper game with six missions) and Demon Hunter (his first serious dive into functional programming: coded locally 
-in 2025, a custom JavaScript engine with a Web Audio engine, many refinements by hand rather than with AI) — and links to 
-games by other people.
+Livgame Arcade (Orbit 51)
+A free browser arcade Adam built and runs at livgame.pages.dev for game makers, mostly from Southeast Asia: 100+ games 
+from many creators, with star ratings, comments, a live chat room, categories (action, shooters, horror, racing and flying, 
+sport, build and manage, explore, quick play, with friends) and an "Add a game" form for anyone to submit theirs. It runs on 
+Cloudflare with visitor counts and moderation. It began as a home for Adam's own trial games — Livgame (a customisable 3D co-op 
+adventure), Longshot (a sniper game) and Demon Hunter (his first serious dive into functional programming, coded locally in 2025) — 
+and has grown far beyond them; they are now a small part of the site.
 
 Momotaro Kids Book (Orbit 55)
 Bilingual Japanese/English children's book, published on Amazon KDP in December 2025. He built it in HTML because 
@@ -158,7 +159,7 @@ PORTFOLIO PLANET GUIDE (use when directing visitors):
 - Cultural Engagement (Orbit 42): Japan Institute of Architects symposium. Cross-cultural design.
 - Project AIBO (Orbit 45): This very AI system. Web Witch, the portfolio receptionist.
 - Adamtool (Orbit 15): Directory of small browser tools incl. HydroCalc (hydraulics), ventilation, blueprint and Japanese-language tools. adamtool.pages.dev.
-- Livgame (Orbit 51): Browser arcade with ratings, comments and chat; hosts Livgame, Longshot and Demon Hunter. livgame.pages.dev.
+- Livgame Arcade (Orbit 51): Browser arcade with 100+ games from many makers, ratings, comments and chat. livgame.pages.dev. Demon Hunter is one of Adam's early games in it.
 - Momotaro Book (Orbit 55): Bilingual Japanese/English children's book on Amazon.
 - Merchandising (Orbit 58): Redbubble shop. Global digital commerce experiment.
 - Nature Vibe YouTube (Orbit 60): Ambient nature channel. @naturevibechannel.

@@ -23,6 +23,7 @@ export interface Project {
     sidebarScreenshot?: string; // A dedicated screenshot for the sidebar preview only
     hideEmbed?: boolean; // When true, don't show the live site preview (iframe/PDF)
     secondaryLinks?: { label: string; url: string }[]; // Additional non-PDF resource links
+    featuredShots?: { src: string; caption: string; href?: string }[]; // Large, uncropped screenshots with captions shown above the gallery
 }
 
 export interface Category {
@@ -317,11 +318,16 @@ export const projects: Project[] = [
         orbitSpeed: 0.5,
         link: 'https://adamtool.pages.dev/',
         keyFacts: [
-            'Building services: HydroCalc, Vent Calculator, AC Pipe Length, Room Airflow Simulator, Outdoor Condition',
+            'Japanese: Wordhue Translator, Kanji Pad Pro, Kanji Sniper Lite',
+            'Building services: Room Airflow Simulator, HydroCalc, Vent Calculator, AC Pipe Length, Outdoor Condition',
             'Drawings: Blueprint Pro, Blueprint Pro Colour, PDF to DXF Vectorizer',
-            'Japanese: Kanji Pad Pro, Kanji Sniper Lite, Wordhue Translator',
             'Images: Image Enlarger X (up to 8x)',
         ],
+        featuredShots: [
+            { src: '/textures/shots/wordhue.jpg', caption: 'Wordhue: Japanese split into words and coloured by grammar role, with furigana, romaji and English linked to each word.', href: 'https://adamtool.pages.dev/apps/wordhue/' },
+            { src: '/textures/shots/room-airflow.jpg', caption: 'Room Airflow Simulator: sketch a room, place the air conditioner, grilles and beds, and watch air speed, temperature and air age in plan and 3D.', href: 'https://adamtool.pages.dev/apps/room-airflow/' },
+        ],
+        images: ['/textures/shots/adamtool-home.jpg', '/textures/shots/hydrocalc.jpg'],
         secondaryLinks: [
             { label: 'HydroCalc (try it)', url: '/apps/hydrocalc/index.html' },
             { label: 'HydroCalc source', url: 'https://github.com/lakar-team/hydrocalc' },
@@ -346,7 +352,7 @@ export const projects: Project[] = [
     },
     {
         id: 'livgame',
-        name: 'Livgame',
+        name: 'Livgame Arcade',
         type: 'hobby',
         category: 'digital',
         size: 6,
@@ -354,16 +360,19 @@ export const projects: Project[] = [
         texturePath: '/textures/planet-arctic.png',
         emissiveColor: '#22d3ee',
         status: 'complete',
-        description: 'Livgame is a small browser arcade I built and run: a lobby of games with visitor counts, star ratings and comments, plus a live chat room, all on Cloudflare. It hosts my own games, including the customisable co-op Livgame, the sniper game Longshot and Demon Hunter, my first hand-edited game, and links to games by other people. The point is learning how real-time play, state and a small community service fit together in the browser.',
+        description: 'Livgame Arcade is a free browser arcade I run for game makers, mostly from Southeast Asia: over a hundred games from many creators, each playable in a tap, with star ratings, comments, a live chat room, category filters and an "Add a game" form for anyone to submit their own. I built the arcade itself on Cloudflare, with visitor counts, moderation and a stats dashboard. It began as a place for my own trial games, Livgame, Longshot and Demon Hunter, and has since grown far beyond them; those three are now a small corner of the site.',
         orbitRadius: 51,
         orbitSpeed: 0.1,
         link: 'https://livgame.pages.dev/',
-        image: '/textures/demon-hunter.png',
         keyFacts: [
-            'Arcade lobby with ratings, comments and live chat',
-            'Livgame: 3D co-op adventure with a customisable character',
-            'Longshot: sniper game with six missions',
-            'Demon Hunter: combo action on a custom JavaScript engine',
+            '100+ games by many makers, from racing and sport to horror and build-and-manage',
+            'Ratings, comments, live chat and "Add a game" for creators',
+            'Visitors from Malaysia, Indonesia, Singapore and beyond',
+            'My own trial games (Livgame, Longshot, Demon Hunter) started it',
+        ],
+        featuredShots: [
+            { src: '/textures/shots/livgame-lobby.jpg', caption: 'The arcade lobby: popular games in the spotlight, search, categories and sorting.', href: 'https://livgame.pages.dev/' },
+            { src: '/textures/shots/livgame-games.jpg', caption: 'Game cards from many makers, each with a rating, player count and comments.', href: 'https://livgame.pages.dev/' },
         ],
         secondaryLinks: [
             { label: 'Demon Hunter', url: 'https://livgame.pages.dev/demon-hunter/' },

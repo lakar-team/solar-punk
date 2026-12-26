@@ -67,7 +67,7 @@ Adam's digital practice began in 2022 when he started integrating early LLMs int
 
 **Momotaro (October 2025):** A dual-language children's book built in HTML when standard word processors couldn't handle the formatting required. Generative AI was used for consistent character asset production across the full narrative. Published via Amazon KDP.
 
-**Demon Hunter (December 2025):** A single-file HTML browser game built as a deep dive into game logic, event loops, and real-time state management. It now lives inside Livgame, a small browser arcade Adam runs at https://livgame.pages.dev/ (with his 3D co-op game Livgame and the sniper game Longshot).
+**Demon Hunter (December 2025):** A single-file HTML browser game built as a deep dive into game logic, event loops, and real-time state management. It now lives inside Livgame Arcade, a browser arcade for many makers that Adam built and runs at https://livgame.pages.dev/ (100+ games, ratings, comments and chat; Demon Hunter, his 3D co-op game Livgame and the sniper game Longshot were its first trial games).
 
 **Adamtool (2025–):** A curated directory of small, focused browser tools at https://adamtool.pages.dev/ — HydroCalc, Vent Calculator, AC Pipe Length, Room Airflow Simulator, Outdoor Condition, Blueprint Pro (and Colour), PDF to DXF Vectorizer, Kanji Pad Pro, Kanji Sniper Lite, Wordhue Translator and Image Enlarger X.
 
@@ -86,7 +86,7 @@ Adam's digital practice began in 2022 when he started integrating early LLMs int
 **Momotaro Book** — dual-language HTML children's book, published on Amazon KDP.
 **Nature Vibe Channel** — YouTube channel (landscape/nature content, PowerShell-based video pipeline).
 **Adamtool** — directory of small browser tools (https://adamtool.pages.dev/).
-**Livgame** — browser arcade with Demon Hunter, Longshot and a 3D co-op game (https://livgame.pages.dev/).
+**Livgame Arcade** — browser arcade of 100+ games from many makers (https://livgame.pages.dev/).
 **HydroCalc** — professional hydraulics calculator app (available in the portfolio).
 **Kanji-Pad** — personal kanji study tool built around structural character logic.
 
